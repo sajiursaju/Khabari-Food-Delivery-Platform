@@ -20,6 +20,20 @@ type Section =
   | "meals"
   | "orders"
   | "payments"
+  | "carousel"
+  | "preorders"
+  | "packageUpdate"
+  | "profile";
+
+type TranslationKey =
+  | "overview"
+  | "customers"
+  | "meals"
+  | "orders"
+  | "payments"
+  | "carousel"
+  | "preorders"
+  | "packageUpdate"
   | "profile";
 
 const translations = {
@@ -30,6 +44,9 @@ const translations = {
     meals: "Meal Management",
     orders: "Orders",
     payments: "Payments",
+    carousel: "Homepage Carousel",
+    preorders: "Pre-orders",
+    packageUpdate: "Package Update",
     profile: "Admin Profile",
     logout: "Logout",
     welcome: "Welcome back,",
@@ -46,9 +63,11 @@ const translations = {
     managePayments: "Manage Payments",
     recentActivity: "Recent Activity",
     noActivity: "No activity to display yet.",
-    integrationNote: "Connect your backend to display live business information here.",
+    integrationNote:
+      "Connect your backend to display live business information here.",
     comingSoon: "Backend integration pending",
-    sectionDescription: "This management section is ready for backend integration.",
+    sectionDescription:
+      "This management section is ready for backend integration.",
     backDashboard: "Back to Dashboard",
     accountDetails: "Administrator Information",
     name: "Name",
@@ -58,12 +77,16 @@ const translations = {
     notAvailable: "Not available",
     administrator: "Administrator",
     security: "Account Security",
-    securityDescription: "Your admin session is stored in your browser cookies.",
+    securityDescription:
+      "Your admin session is stored in your browser cookies.",
     logoutConfirm: "Sign out of your admin account?",
     brandSubtitle: "DAILY MEALS, DAILY CARE",
     footer: "Khabari Admin Panel",
     loading: "Checking administrator access...",
     language: "Language",
+    account: "Account",
+    revenue: "Total Revenue",
+    revenueDescription: "Revenue from completed customer spending",
   },
   bn: {
     panel: "অ্যাডমিন কন্ট্রোল প্যানেল",
@@ -72,6 +95,9 @@ const translations = {
     meals: "খাবার ব্যবস্থাপনা",
     orders: "অর্ডার",
     payments: "পেমেন্ট",
+    carousel: "হোমপেজ ক্যারোসেল",
+    preorders: "প্রি-অর্ডার",
+    packageUpdate: "প্যাকেজ আপডেট",
     profile: "অ্যাডমিন প্রোফাইল",
     logout: "লগ আউট",
     welcome: "স্বাগতম,",
@@ -81,16 +107,19 @@ const translations = {
     totalMeals: "খাবারের প্যাকেজ",
     totalPayments: "পেমেন্ট",
     quickActions: "দ্রুত ব্যবস্থাপনা",
-    quickDescription: "আপনার ব্যবসা পরিচালনার জন্য একটি বিভাগ নির্বাচন করুন।",
+    quickDescription:
+      "আপনার ব্যবসা পরিচালনার জন্য একটি বিভাগ নির্বাচন করুন।",
     manageCustomers: "গ্রাহক পরিচালনা",
     manageMeals: "খাবার পরিচালনা",
     manageOrders: "অর্ডার পরিচালনা",
     managePayments: "পেমেন্ট পরিচালনা",
     recentActivity: "সাম্প্রতিক কার্যক্রম",
     noActivity: "এখনো কোনো কার্যক্রম নেই।",
-    integrationNote: "এখানে প্রকৃত তথ্য দেখানোর জন্য ব্যাকএন্ড সংযুক্ত করতে হবে।",
+    integrationNote:
+      "এখানে প্রকৃত তথ্য দেখানোর জন্য ব্যাকএন্ড সংযুক্ত করতে হবে।",
     comingSoon: "ব্যাকএন্ড সংযোগ বাকি",
-    sectionDescription: "এই বিভাগটি ব্যাকএন্ড সংযোগের জন্য প্রস্তুত।",
+    sectionDescription:
+      "এই বিভাগটি ব্যাকএন্ড সংযোগের জন্য প্রস্তুত।",
     backDashboard: "ড্যাশবোর্ডে ফিরুন",
     accountDetails: "অ্যাডমিনের তথ্য",
     name: "নাম",
@@ -100,25 +129,32 @@ const translations = {
     notAvailable: "পাওয়া যায়নি",
     administrator: "অ্যাডমিনিস্ট্রেটর",
     security: "অ্যাকাউন্ট নিরাপত্তা",
-    securityDescription: "আপনার অ্যাডমিন সেশন ব্রাউজারের কুকিতে সংরক্ষিত আছে।",
+    securityDescription:
+      "আপনার অ্যাডমিন সেশন ব্রাউজারের কুকিতে সংরক্ষিত আছে।",
     logoutConfirm: "আপনি কি অ্যাডমিন অ্যাকাউন্ট থেকে লগ আউট করতে চান?",
     brandSubtitle: "প্রতিদিনের খাবার, যত্নের সাথে",
     footer: "খাবারী অ্যাডমিন প্যানেল",
     loading: "অ্যাডমিন অ্যাক্সেস যাচাই হচ্ছে...",
     language: "ভাষা",
+    account: "অ্যাকাউন্ট",
+    revenue: "মোট আয়",
+    revenueDescription: "গ্রাহকের সম্পন্ন অর্ডার থেকে আয়",
   },
 };
 
 const navigation: {
   id: Section;
   icon: string;
-  label: "overview" | "customers" | "meals" | "orders" | "payments" | "profile";
+  label: TranslationKey;
 }[] = [
   { id: "overview", icon: "▦", label: "overview" },
   { id: "customers", icon: "♙", label: "customers" },
   { id: "meals", icon: "▤", label: "meals" },
   { id: "orders", icon: "▣", label: "orders" },
   { id: "payments", icon: "৳", label: "payments" },
+  { id: "carousel", icon: "▧", label: "carousel" },
+  { id: "preorders", icon: "◷", label: "preorders" },
+  { id: "packageUpdate", icon: "▤", label: "packageUpdate" },
   { id: "profile", icon: "⚙", label: "profile" },
 ];
 
@@ -128,7 +164,8 @@ export default function AdminDashboardPage() {
   const t = translations[language];
 
   const [admin, setAdmin] = useState<AdminUser | null>(null);
-  const [activeSection, setActiveSection] = useState<Section>("overview");
+  const [activeSection, setActiveSection] =
+    useState<Section>("overview");
   const [loading, setLoading] = useState(true);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -168,8 +205,7 @@ export default function AdminDashboardPage() {
     router.replace("/admin/login");
   };
 
-  const adminName =
-    admin?.name || admin?.fullName || "Admin";
+  const adminName = admin?.name || admin?.fullName || "Admin";
 
   const sectionTitles: Record<Section, string> = {
     overview: t.overview,
@@ -177,6 +213,9 @@ export default function AdminDashboardPage() {
     meals: t.meals,
     orders: t.orders,
     payments: t.payments,
+    carousel: t.carousel,
+    preorders: t.preorders,
+    packageUpdate: t.packageUpdate,
     profile: t.profile,
   };
 
@@ -219,38 +258,61 @@ export default function AdminDashboardPage() {
       description: "Economy · Standard · Friday",
     },
     {
-      label: t.totalPayments,
+      label: t.revenue,
       value: "—",
       icon: "৳",
       color: "text-purple-400",
-      description: t.comingSoon,
+      description: t.revenueDescription,
     },
   ];
 
-  const quickActions = [
+  const quickActions: {
+    id: Section;
+    title: string;
+    icon: string;
+    description: string;
+  }[] = [
     {
-      id: "customers" as Section,
+      id: "customers",
       title: t.manageCustomers,
       icon: "♙",
       description: t.customers,
     },
     {
-      id: "meals" as Section,
+      id: "meals",
       title: t.manageMeals,
       icon: "▤",
       description: t.meals,
     },
     {
-      id: "orders" as Section,
+      id: "orders",
       title: t.manageOrders,
       icon: "▣",
       description: t.orders,
     },
     {
-      id: "payments" as Section,
+      id: "payments",
       title: t.managePayments,
       icon: "৳",
       description: t.payments,
+    },
+    {
+      id: "carousel",
+      title: t.carousel,
+      icon: "▧",
+      description: t.carousel,
+    },
+    {
+      id: "preorders",
+      title: t.preorders,
+      icon: "◷",
+      description: t.preorders,
+    },
+    {
+      id: "packageUpdate",
+      title: t.packageUpdate,
+      icon: "▤",
+      description: t.packageUpdate,
     },
   ];
 
@@ -343,7 +405,9 @@ export default function AdminDashboardPage() {
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-orange-400">
               {t.account}
             </p>
-            <p className="mt-2 truncate font-bold text-white">{adminName}</p>
+            <p className="mt-2 truncate font-bold text-white">
+              {adminName}
+            </p>
             <p className="mt-1 truncate text-xs text-gray-400">
               {admin.phone || t.notAvailable}
             </p>
@@ -378,7 +442,9 @@ export default function AdminDashboardPage() {
 
           <div className="absolute bottom-5 left-5 right-5">
             <div className="mb-4 rounded-xl border border-orange-500/20 bg-orange-500/5 p-4">
-              <p className="text-sm font-bold text-orange-400">খাবারী</p>
+              <p className="text-sm font-bold text-orange-400">
+                খাবারী
+              </p>
               <p className="mt-1 text-xs leading-5 text-gray-400">
                 {t.brandSubtitle}
               </p>
@@ -423,9 +489,9 @@ export default function AdminDashboardPage() {
             </div>
           </div>
 
+          {/* Dashboard Overview */}
           {activeSection === "overview" && (
             <>
-              {/* Welcome banner */}
               <div className="relative mb-7 overflow-hidden rounded-2xl border border-orange-500/20 bg-gradient-to-r from-gray-800 to-gray-800/70 p-6 sm:p-8">
                 <div className="relative z-10">
                   <span className="inline-flex rounded-full border border-orange-500/30 bg-orange-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-orange-400">
@@ -433,7 +499,9 @@ export default function AdminDashboardPage() {
                   </span>
                   <h3 className="mt-4 text-2xl font-extrabold sm:text-3xl">
                     {t.welcome}{" "}
-                    <span className="text-orange-400">{adminName}</span>
+                    <span className="text-orange-400">
+                      {adminName}
+                    </span>
                   </h3>
                   <p className="mt-2 max-w-xl text-sm leading-6 text-gray-400">
                     {t.subtitle}
@@ -468,16 +536,18 @@ export default function AdminDashboardPage() {
                 ))}
               </div>
 
-              {/* Quick actions */}
+              {/* Quick Actions */}
               <div className="mb-8">
                 <div className="mb-4">
-                  <h3 className="text-lg font-bold">{t.quickActions}</h3>
+                  <h3 className="text-lg font-bold">
+                    {t.quickActions}
+                  </h3>
                   <p className="mt-1 text-sm text-gray-500">
                     {t.quickDescription}
                   </p>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {quickActions.map((action) => (
                     <button
                       key={action.id}
@@ -502,7 +572,7 @@ export default function AdminDashboardPage() {
                 </div>
               </div>
 
-              {/* Recent activity */}
+              {/* Recent Activity */}
               <div className="rounded-2xl border border-gray-700 bg-gray-800 p-5 sm:p-6">
                 <h3 className="font-bold">{t.recentActivity}</h3>
                 <div className="py-9 text-center">
@@ -518,11 +588,76 @@ export default function AdminDashboardPage() {
             </>
           )}
 
+          {/* Homepage Carousel */}
+          {activeSection === "carousel" && (
+            <div className="overflow-hidden rounded-2xl border border-gray-700 bg-white">
+              <iframe
+                src="/admin/carousel"
+                title="Homepage Carousel Management"
+                className="h-[1100px] w-full border-0"
+              />
+            </div>
+          )}
+
+          {/* Pre-orders */}
+          {activeSection === "preorders" && (
+            <div className="rounded-2xl border border-gray-700 bg-gray-800 p-6 sm:p-8">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/10 text-3xl text-orange-400">
+                ◷
+              </div>
+              <h3 className="mt-5 text-xl font-bold">
+                {t.preorders}
+              </h3>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-gray-400">
+                Manage customer pre-orders and scheduled meal requests.
+              </p>
+              <div className="mt-6 rounded-xl border border-orange-500/20 bg-orange-500/5 p-4">
+                <p className="text-sm font-semibold text-orange-400">
+                  {t.comingSoon}
+                </p>
+                <p className="mt-2 text-xs leading-5 text-gray-400">
+                  {t.sectionDescription}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Package Update */}
+          {activeSection === "packageUpdate" && (
+            <div className="rounded-2xl border border-gray-700 bg-gray-800 p-6 sm:p-8">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/10 text-3xl text-orange-400">
+                ▤
+              </div>
+              <h3 className="mt-5 text-xl font-bold">
+                {t.packageUpdate}
+              </h3>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-gray-400">
+                Update meal package names, prices, descriptions, and availability.
+              </p>
+              <div className="mt-6 rounded-xl border border-orange-500/20 bg-orange-500/5 p-4">
+                <p className="text-sm font-semibold text-orange-400">
+                  {t.comingSoon}
+                </p>
+                <p className="mt-2 text-xs leading-5 text-gray-400">
+                  {t.sectionDescription}
+                </p>
+              </div>
+            </div>
+          )}
+
+          {/* Other Management Sections */}
           {activeSection !== "overview" &&
-            activeSection !== "profile" && (
+            activeSection !== "profile" &&
+            activeSection !== "carousel" &&
+            activeSection !== "preorders" &&
+            activeSection !== "packageUpdate" && (
               <div className="rounded-2xl border border-gray-700 bg-gray-800 p-6 sm:p-8">
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/10 text-3xl text-orange-400">
-                  {navigation.find((item) => item.id === activeSection)?.icon}
+                  {
+                    navigation.find(
+                      (item) => item.id === activeSection
+                    )?.icon
+                  }
                 </div>
                 <h3 className="mt-5 text-xl font-bold">
                   {sectionTitles[activeSection]}
@@ -548,6 +683,7 @@ export default function AdminDashboardPage() {
               </div>
             )}
 
+          {/* Admin Profile */}
           {activeSection === "profile" && (
             <div className="rounded-2xl border border-gray-700 bg-gray-800 p-6 sm:p-8">
               <div className="flex flex-wrap items-center gap-4 border-b border-gray-700 pb-6">
@@ -555,14 +691,18 @@ export default function AdminDashboardPage() {
                   {adminName.charAt(0).toUpperCase()}
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold">{adminName}</h3>
+                  <h3 className="text-xl font-bold">
+                    {adminName}
+                  </h3>
                   <p className="mt-1 text-sm text-orange-400">
                     {t.administrator}
                   </p>
                 </div>
               </div>
 
-              <h4 className="mb-5 mt-7 font-bold">{t.accountDetails}</h4>
+              <h4 className="mb-5 mt-7 font-bold">
+                {t.accountDetails}
+              </h4>
 
               <div className="grid gap-5 sm:grid-cols-2">
                 {[
