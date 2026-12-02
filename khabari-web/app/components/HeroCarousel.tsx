@@ -1,5 +1,4 @@
-```tsx
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -67,7 +66,7 @@ export default function HeroCarousel() {
       <section className="hero-section">
         <div className="khabari-container">
           <div className="full-hero loading-hero">
-            <h1>{bn ? "লোড হচ্ছে..." : "Loading delicious meals..."}</h1>
+            <h1>{bn ? "à¦²à§‹à¦¡ à¦¹à¦šà§à¦›à§‡..." : "Loading delicious meals..."}</h1>
           </div>
         </div>
       </section>
@@ -79,7 +78,7 @@ export default function HeroCarousel() {
 
   const title = fallback
     ? bn
-      ? "ভালো খাবার। সুন্দর দিন। প্রতিদিন।"
+      ? "à¦­à¦¾à¦²à§‹ à¦–à¦¾à¦¬à¦¾à¦°à¥¤ à¦¸à§à¦¨à§à¦¦à¦° à¦¦à¦¿à¦¨à¥¤ à¦ªà§à¦°à¦¤à¦¿à¦¦à¦¿à¦¨à¥¤"
       : "Good food. Better days. Every day."
     : bn
       ? slide!.title_bn || slide!.title
@@ -87,7 +86,7 @@ export default function HeroCarousel() {
 
   const description = fallback
     ? bn
-      ? "আপনার প্রতিদিনের দুপুরের খাবার এখন আরও সহজ।"
+      ? "à¦†à¦ªà¦¨à¦¾à¦° à¦ªà§à¦°à¦¤à¦¿à¦¦à¦¿à¦¨à§‡à¦° à¦¦à§à¦ªà§à¦°à§‡à¦° à¦–à¦¾à¦¬à¦¾à¦° à¦à¦–à¦¨ à¦†à¦°à¦“ à¦¸à¦¹à¦œà¥¤"
       : "Your everyday lunch, made simple. Enjoy delicious, affordable meals."
     : bn
       ? slide!.description_bn || slide!.description
@@ -95,10 +94,10 @@ export default function HeroCarousel() {
 
   const buttonText = fallback
     ? bn
-      ? "খাবারের প্যাকেজ দেখুন"
+      ? "à¦–à¦¾à¦¬à¦¾à¦°à§‡à¦° à¦ªà§à¦¯à¦¾à¦•à§‡à¦œ à¦¦à§‡à¦–à§à¦¨"
       : "Explore Meal Packages"
     : bn
-      ? slide!.button_text_bn || slide!.button_text || "আরও জানুন"
+      ? slide!.button_text_bn || slide!.button_text || "à¦†à¦°à¦“ à¦œà¦¾à¦¨à§à¦¨"
       : slide!.button_text || "Explore Now";
 
   const buttonUrl = fallback ? "/#packages" : slide!.button_url;
@@ -126,7 +125,7 @@ export default function HeroCarousel() {
             <div className="eyebrow">
               <span className="eyebrow-dot" />
               {bn
-                ? "আপনার প্রতিদিনের জন্য তাজা খাবার"
+                ? "à¦†à¦ªà¦¨à¦¾à¦° à¦ªà§à¦°à¦¤à¦¿à¦¦à¦¿à¦¨à§‡à¦° à¦œà¦¨à§à¦¯ à¦¤à¦¾à¦œà¦¾ à¦–à¦¾à¦¬à¦¾à¦°"
                 : "FRESH MEALS, MADE FOR YOUR DAY"}
             </div>
 
@@ -142,26 +141,26 @@ export default function HeroCarousel() {
 
             <div className="hero-actions">
               <Link href={buttonUrl || "/#packages"} className="primary-button">
-                {buttonText} →
+                {buttonText} â†’
               </Link>
 
               <Link href="/#meals" className="secondary-button">
-                {bn ? "আমাদের খাবার দেখুন" : "Discover Our Meals"}
+                {bn ? "à¦†à¦®à¦¾à¦¦à§‡à¦° à¦–à¦¾à¦¬à¦¾à¦° à¦¦à§‡à¦–à§à¦¨" : "Discover Our Meals"}
               </Link>
             </div>
 
             <div className="hero-note">
-              ✓{" "}
+              âœ“{" "}
               {bn
-                ? "সাশ্রয়ী খাবার · সহজ অর্ডার · যত্নের সাথে তৈরি"
-                : "Affordable daily meals · Convenient ordering · Made with care"}
+                ? "à¦¸à¦¾à¦¶à§à¦°à¦¯à¦¼à§€ à¦–à¦¾à¦¬à¦¾à¦° Â· à¦¸à¦¹à¦œ à¦…à¦°à§à¦¡à¦¾à¦° Â· à¦¯à¦¤à§à¦¨à§‡à¦° à¦¸à¦¾à¦¥à§‡ à¦¤à§ˆà¦°à¦¿"
+                : "Affordable daily meals Â· Convenient ordering Â· Made with care"}
             </div>
           </div>
 
           <div className="floating-note">
-            <strong>{bn ? "খাবারী" : "Khabari"}</strong>
+            <strong>{bn ? "à¦–à¦¾à¦¬à¦¾à¦°à§€" : "Khabari"}</strong>
             <span>
-              {bn ? "আপনার প্রতিদিনের খাবার" : "Your everyday meals"}
+              {bn ? "à¦†à¦ªà¦¨à¦¾à¦° à¦ªà§à¦°à¦¤à¦¿à¦¦à¦¿à¦¨à§‡à¦° à¦–à¦¾à¦¬à¦¾à¦°" : "Your everyday meals"}
             </span>
           </div>
         </div>
@@ -177,7 +176,7 @@ export default function HeroCarousel() {
               }
               aria-label="Previous slide"
             >
-              ←
+              â†
             </button>
 
             <div className="carousel-dots">
@@ -199,7 +198,7 @@ export default function HeroCarousel() {
               }
               aria-label="Next slide"
             >
-              →
+              â†’
             </button>
           </div>
         )}
@@ -455,4 +454,3 @@ export default function HeroCarousel() {
     </section>
   );
 }
-```
